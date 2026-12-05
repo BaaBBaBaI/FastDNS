@@ -168,19 +168,19 @@ class DnsProfile:
 
 def create_magicdns_profile() -> DnsProfile:
     """Create the official MagicDNS profile:
-    Primary: 217.144.190.216, Secondary: 109.120.187.249, Hostname: api.magicinfo.art, DoH: https://api.magicinfo.art/rpc
+    Primary: 217.144.190.216, Secondary: 109.120.187.249, Hostname: dns.magicdns.ru, DoH: https://dns.magicdns.ru/dns-query
     """
     return DnsProfile(
         id="magicdns",
         name="MagicDNS",
         primary_dns="217.144.190.216",
         secondary_dns="109.120.187.249",
-        dot_hostname="api.magicinfo.art",
-        dot_endpoint="217.144.190.216#api.magicinfo.art",
-        doh_url="https://api.magicinfo.art/rpc",
+        dot_hostname="dns.magicdns.ru",
+        dot_endpoint="217.144.190.216#dns.magicdns.ru",
+        doh_url="https://dns.magicdns.ru/dns-query",
         apple_profile_url="https://magicdns.ru/profile.mobileconfig",
         setup_url="https://magicdns.ru/#setup",
-        description="Official MagicDNS: 217.144.190.216 & 109.120.187.249 (api.magicinfo.art)",
+        description="MagicDNS: 217.144.190.216 & 109.120.187.249 (dns.magicdns.ru / api.magicinfo.art, DoT/DoH only)",
         domains=get_default_domains(),
         builtin=True,
     )

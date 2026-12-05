@@ -40,9 +40,32 @@ class TestProfilesAndRouting(unittest.TestCase):
         self.assertEqual(magic.name, "MagicDNS")
         self.assertEqual(magic.primary_dns, "217.144.190.216")
         self.assertEqual(magic.secondary_dns, "109.120.187.249")
-        self.assertEqual(magic.dot_hostname, "api.magicinfo.art")
-        self.assertEqual(magic.dot_endpoint, "217.144.190.216#api.magicinfo.art")
-        self.assertEqual(magic.doh_url, "https://api.magicinfo.art/rpc")
+        self.assertEqual(magic.dot_hostname, "dns.magicdns.ru")
+        self.assertEqual(magic.dot_endpoint, "217.144.190.216#dns.magicdns.ru")
+        self.assertEqual(magic.doh_url, "https://dns.magicdns.ru/dns-query")
+
+    def test_repo_profiles_magicdns_and_bezshansov(self) -> None:
+        repo_profiles_dir = Path(__file__).resolve().parent.parent / "dns_profiles"
+        magic_profiles = load_profiles_from_file(repo_profiles_dir / "magicdns.json")
+        self.assertEqual(len(magic_profiles), 1)
+        magic = magic_profiles[0]
+        self.assertEqual(magic.id, "magicdns")
+        self.assertEqual(magic.primary_dns, "217.144.190.216")
+        self.assertEqual(magic.secondary_dns, "109.120.187.249")
+        self.assertEqual(magic.dot_hostname, "dns.magicdns.ru")
+        self.assertEqual(magic.dot_endpoint, "217.144.190.216#dns.magicdns.ru")
+        self.assertEqual(magic.doh_url, "https://dns.magicdns.ru/dns-query")
+
+        bez_profiles = load_profiles_from_file(repo_profiles_dir / "bezshansov.json")
+        self.assertEqual(len(bez_profiles), 1)
+        bez = bez_profiles[0]
+        self.assertEqual(bez.id, "bezshansov")
+        self.assertEqual(bez.name, "Bezshansov")
+        self.assertEqual(bez.primary_dns, "77.90.47.223")
+        self.assertEqual(bez.secondary_dns, "77.90.47.224")
+        self.assertEqual(bez.dot_hostname, "api.bezshansov.ru")
+        self.assertEqual(bez.dot_endpoint, "77.90.47.223#api.bezshansov.ru")
+        self.assertEqual(bez.doh_url, "https://api.bezshansov.ru:8443/invite")
 
     def test_routing_rules_and_hosts_pinning(self) -> None:
         domains = get_default_domains()
